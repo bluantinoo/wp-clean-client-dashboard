@@ -22,198 +22,198 @@ msgstr "WP Clean Client Dashboard"
 msgid "Hides notices, blocks updates, hides menu items and cleans the admin UI for all users except designated ones."
 msgstr "Nasconde le notice, blocca gli aggiornamenti, nasconde voci di menu e pulisce l'interfaccia admin per tutti gli utenti tranne quelli designati."
 
-#: wp-clean-client-dashboard.php:345
-#: wp-clean-client-dashboard.php:983
+#: wp-clean-client-dashboard.php:349
+#: wp-clean-client-dashboard.php:991
 msgid "Clean Dashboard Settings"
 msgstr "Impostazioni Clean Dashboard"
 
-#: wp-clean-client-dashboard.php:346
+#: wp-clean-client-dashboard.php:350
 msgid "Clean Dashboard"
 msgstr "Clean Dashboard"
 
-#: wp-clean-client-dashboard.php:383
+#: wp-clean-client-dashboard.php:387
 msgid "WP Clean Client Dashboard: no existing administrator is in the list of users excluded from restrictions, so no restriction is applied."
 msgstr "WP Clean Client Dashboard: nell'elenco degli utenti esclusi dalle restrizioni non c'è nessun amministratore esistente, quindi non viene applicata alcuna restrizione."
 
-#: wp-clean-client-dashboard.php:385
+#: wp-clean-client-dashboard.php:389
 msgid "Choose the excluded users"
 msgstr "Scegli gli utenti esclusi"
 
-#: wp-clean-client-dashboard.php:433
+#: wp-clean-client-dashboard.php:437
 msgid "Users excluded from restrictions"
 msgstr "Utenti esclusi dalle restrizioni"
 
-#: wp-clean-client-dashboard.php:434
+#: wp-clean-client-dashboard.php:438
 msgid "Dashboard widgets to hide"
 msgstr "Widget della dashboard da nascondere"
 
-#: wp-clean-client-dashboard.php:435
+#: wp-clean-client-dashboard.php:439
 msgid "Menu items to hide"
 msgstr "Voci di menu da nascondere"
 
-#: wp-clean-client-dashboard.php:436
+#: wp-clean-client-dashboard.php:440
 msgid "Admin bar nodes to hide"
 msgstr "Nodi della barra admin da nascondere"
 
-#: wp-clean-client-dashboard.php:437
+#: wp-clean-client-dashboard.php:441
 msgid "CSS selectors to hide"
 msgstr "Selettori CSS da nascondere"
 
-#: wp-clean-client-dashboard.php:438
+#: wp-clean-client-dashboard.php:442
 msgid "Custom footer text"
 msgstr "Testo footer personalizzato"
 
-#: wp-clean-client-dashboard.php:554
+#: wp-clean-client-dashboard.php:558
 msgid "Select dashboard widgets to hide from unauthorised users. The list is built the first time an allowed user visits the Dashboard."
 msgstr "Seleziona i widget della dashboard da nascondere agli utenti non autorizzati. L'elenco viene popolato la prima volta che un utente autorizzato visita la Dashboard."
 
-#: wp-clean-client-dashboard.php:568
+#: wp-clean-client-dashboard.php:572
 msgid "No widgets found yet. Visit the Dashboard page once as an allowed user to populate this list."
 msgstr "Nessun widget trovato. Visita la Dashboard almeno una volta come utente autorizzato per popolare questo elenco."
 
-#: wp-clean-client-dashboard.php:593
+#: wp-clean-client-dashboard.php:597
 msgid "The widget ID is shown in grey next to the title."
 msgstr "L'ID del widget è mostrato in grigio accanto al titolo."
 
-#: wp-clean-client-dashboard.php:599
+#: wp-clean-client-dashboard.php:603
 msgid "Select admin bar nodes to hide from unauthorised users, on both frontend and backend."
 msgstr "Seleziona i nodi della barra admin da nascondere agli utenti non autorizzati, sia nel frontend sia nel backend."
 
-#: wp-clean-client-dashboard.php:601
+#: wp-clean-client-dashboard.php:605
 msgid "visible only in wp-admin"
 msgstr "visibile solo in wp-admin"
 
-#: wp-clean-client-dashboard.php:603
+#: wp-clean-client-dashboard.php:607
 msgid "visible only on the site"
 msgstr "visibile solo nel frontend"
 
-#: wp-clean-client-dashboard.php:605
+#: wp-clean-client-dashboard.php:609
 msgid "visible everywhere"
 msgstr "visibile ovunque"
 
-#: wp-clean-client-dashboard.php:607
+#: wp-clean-client-dashboard.php:611
 msgid "The list grows automatically as you browse: visit frontend pages to discover plugin nodes that appear there."
 msgstr "L'elenco cresce automaticamente mentre navighi: visita le pagine del frontend per scoprire i nodi dei plugin che compaiono lì."
 
-#: wp-clean-client-dashboard.php:620
+#: wp-clean-client-dashboard.php:624
 msgid "No nodes found yet. Navigate any page as an allowed user to populate this list."
 msgstr "Nessun nodo trovato. Naviga qualsiasi pagina come utente autorizzato per popolare questo elenco."
 
-#: wp-clean-client-dashboard.php:651
+#: wp-clean-client-dashboard.php:655
 msgid "Hiding a top-level node also removes its dropdown children."
 msgstr "Nascondere un nodo di primo livello rimuove anche i suoi elementi figlio nel menu a tendina."
 
-#: wp-clean-client-dashboard.php:663
+#: wp-clean-client-dashboard.php:667
 msgid "both"
 msgstr "ovunque"
 
-#: wp-clean-client-dashboard.php:666
+#: wp-clean-client-dashboard.php:670
 msgid "admin"
 msgstr "admin"
 
-#: wp-clean-client-dashboard.php:668
+#: wp-clean-client-dashboard.php:672
 msgid "frontend"
 msgstr "frontend"
 
-#: wp-clean-client-dashboard.php:673
+#: wp-clean-client-dashboard.php:677
 msgid "Select items to hide from unauthorised users. ★ = enabled by default."
 msgstr "Seleziona le voci da nascondere agli utenti non autorizzati. ★ = attive di default."
 
-#: wp-clean-client-dashboard.php:702
+#: wp-clean-client-dashboard.php:706
 msgid "Selected users will see notices and updates as normal, and are the only ones who can open this page. Keep at least one selected: with none, no restriction is applied."
 msgstr "Gli utenti selezionati vedono avvisi e aggiornamenti come sempre e sono gli unici che possono aprire questa pagina. Tienine selezionato almeno uno: senza nessuno, non viene applicata alcuna restrizione."
 
-#: wp-clean-client-dashboard.php:714
+#: wp-clean-client-dashboard.php:718
 msgid "No menu items available."
 msgstr "Nessuna voce di menu disponibile."
 
-#: wp-clean-client-dashboard.php:805
+#: wp-clean-client-dashboard.php:809
 msgid "★ = hidden by default. Checking a top-level item hides it entirely, including its sub-items."
 msgstr "★ = nascosto di default. Spuntare una voce di primo livello la nasconde interamente, inclusi i sottomenu."
 
-#: wp-clean-client-dashboard.php:818
+#: wp-clean-client-dashboard.php:822
 msgid "One CSS selector per line. Hidden with display:none for unauthorised users."
 msgstr "Un selettore CSS per riga. Verranno nascosti con display:none per gli utenti non autorizzati."
 
-#: wp-clean-client-dashboard.php:838
+#: wp-clean-client-dashboard.php:842
 msgid "Shown in the admin footer for restricted users. Leave empty to display no footer text."
 msgstr "Mostrato nel footer admin per gli utenti con accesso limitato. Lascia vuoto per non mostrare alcun testo nel footer."
 
-#: wp-clean-client-dashboard.php:840
+#: wp-clean-client-dashboard.php:844
 msgid "Allowed HTML:"
 msgstr "HTML consentito:"
 
-#: wp-clean-client-dashboard.php:846
+#: wp-clean-client-dashboard.php:850
 msgid "Preview:"
 msgstr "Anteprima:"
 
-#: wp-clean-client-dashboard.php:979
+#: wp-clean-client-dashboard.php:987
 msgid "Full access"
 msgstr "Accesso completo"
 
-#: wp-clean-client-dashboard.php:980
+#: wp-clean-client-dashboard.php:988
 msgid "Restricted"
 msgstr "Limitato"
 
-#: wp-clean-client-dashboard.php:991
+#: wp-clean-client-dashboard.php:999
 msgid "Settings imported successfully."
 msgstr "Impostazioni importate con successo."
 
-#: wp-clean-client-dashboard.php:995
+#: wp-clean-client-dashboard.php:1003
 msgid "Invalid JSON: please check your export and try again."
 msgstr "JSON non valido: controlla il file esportato e riprova."
 
-#: wp-clean-client-dashboard.php:1004
+#: wp-clean-client-dashboard.php:1012
 msgid "Cleans up the WordPress admin for non-technical users. Excluded users keep full access. All other admins will have: update capabilities blocked · notices hidden · admin menu and admin bar items selectively removed · dashboard widgets hideable · Help tab suppressed · WP logo replaced with the site favicon · custom footer branding."
 msgstr "Pulisce l'admin di WordPress per gli utenti non tecnici. Gli utenti esclusi mantengono l'accesso completo. Tutti gli altri admin avranno: capability di aggiornamento bloccate · notice nascoste · voci di menu e admin bar rimovibili selettivamente · widget della dashboard nascondibili · tab Aiuto soppressa · logo WP sostituito con la favicon del sito · branding nel footer personalizzato."
 
-#: wp-clean-client-dashboard.php:1007
+#: wp-clean-client-dashboard.php:1015
 msgid "This is interface cleanup, not access control: restricted users are still administrators. Update notices are hidden from them too, so an excluded user must keep WordPress, plugins and themes up to date."
 msgstr "È una pulizia dell'interfaccia, non un controllo degli accessi: gli utenti limitati restano amministratori. Anche gli avvisi di aggiornamento sono nascosti a loro, quindi un utente escluso deve tenere aggiornati WordPress, plugin e temi."
 
 #. translators: 1: display name, 2: user ID, 3: coloured status label
-#: wp-clean-client-dashboard.php:1013
+#: wp-clean-client-dashboard.php:1021
 #, php-format
 msgid "You are logged in as %1$s (ID: %2$d): %3$s"
 msgstr "Sei collegato come %1$s (ID: %2$d): %3$s"
 
-#: wp-clean-client-dashboard.php:1026
+#: wp-clean-client-dashboard.php:1034
 msgid "Save settings"
 msgstr "Salva impostazioni"
 
-#: wp-clean-client-dashboard.php:1046
+#: wp-clean-client-dashboard.php:1054
 msgid "Export / Import settings"
 msgstr "Esporta / Importa impostazioni"
 
-#: wp-clean-client-dashboard.php:1050
+#: wp-clean-client-dashboard.php:1058
 msgid "Export"
 msgstr "Esporta"
 
-#: wp-clean-client-dashboard.php:1051
+#: wp-clean-client-dashboard.php:1059
 msgid "Copy the JSON below to back up or transfer your settings to another site."
 msgstr "Copia il JSON qui sotto per eseguire un backup o trasferire le impostazioni su un altro sito."
 
-#: wp-clean-client-dashboard.php:1054
+#: wp-clean-client-dashboard.php:1062
 msgid "Import"
 msgstr "Importa"
 
-#: wp-clean-client-dashboard.php:1055
+#: wp-clean-client-dashboard.php:1063
 msgid "Paste a previously exported JSON to restore settings. This will overwrite current values."
 msgstr "Incolla un JSON esportato in precedenza per ripristinare le impostazioni. I valori attuali verranno sovrascritti."
 
-#: wp-clean-client-dashboard.php:1059
+#: wp-clean-client-dashboard.php:1067
 msgid "Import settings"
 msgstr "Importa impostazioni"
 
-#: wp-clean-client-dashboard.php:439
+#: wp-clean-client-dashboard.php:443
 msgid "Elementor"
 msgstr "Elementor"
 
-#: wp-clean-client-dashboard.php:858
+#: wp-clean-client-dashboard.php:862
 msgid "Keep restricted users from switching a page built with Elementor back to the WordPress editor"
 msgstr "Impedisci agli utenti con restrizioni di riportare all'editor di WordPress una pagina costruita con Elementor"
 
-#: wp-clean-client-dashboard.php:862
+#: wp-clean-client-dashboard.php:866
 msgid "The \"Edit with WordPress\" button is hidden and the switch is refused on the server, in both the block editor and the classic editor. A page opened in Elementor and left empty can still be switched back. Excluded users are not affected."
 msgstr "Il pulsante \"Edit with WordPress\" viene nascosto e il passaggio viene rifiutato dal server, sia nell'editor a blocchi sia nell'editor classico. Una pagina aperta in Elementor e lasciata vuota si può ancora riportare indietro. Gli utenti esclusi non sono toccati."
 
@@ -232,82 +232,110 @@ msgstr ""
 msgid "https://diegovagnoli.it"
 msgstr ""
 
-#: wp-clean-client-dashboard.php:440
+#: wp-clean-client-dashboard.php:444
 msgid "User profile screen"
 msgstr "Scheda utente"
 
-#: wp-clean-client-dashboard.php:895
+#: wp-clean-client-dashboard.php:899
 msgid "Admin Color Scheme"
 msgstr "Schema di colore del pannello di amministrazione"
 
-#: wp-clean-client-dashboard.php:896
-msgid "Visual Editor and Syntax Highlighting"
-msgstr "Editor visuale ed Evidenziazione della sintassi"
-
-#: wp-clean-client-dashboard.php:896
+#: wp-clean-client-dashboard.php:900
 msgid "Only shown to users who can edit posts."
 msgstr "Compaiono solo agli utenti che possono modificare articoli."
 
-#: wp-clean-client-dashboard.php:897
+#: wp-clean-client-dashboard.php:902
 msgid "Keyboard Shortcuts"
 msgstr "Scorciatoie da tastiera"
 
-#: wp-clean-client-dashboard.php:898
+#: wp-clean-client-dashboard.php:903
 msgid "Toolbar"
 msgstr "Barra degli strumenti"
 
-#: wp-clean-client-dashboard.php:899
+#: wp-clean-client-dashboard.php:905
 msgid "WPML language settings"
 msgstr "Impostazioni lingua di WPML"
 
-#: wp-clean-client-dashboard.php:899
+#: wp-clean-client-dashboard.php:905
 msgid "Hidden languages and login page. The Language field stays."
 msgstr "Lingue nascoste e pagina di login. Il campo Lingua resta."
 
-#: wp-clean-client-dashboard.php:900
+#: wp-clean-client-dashboard.php:906
 msgid "Elementor AI"
 msgstr "Elementor AI"
 
-#: wp-clean-client-dashboard.php:901
+#: wp-clean-client-dashboard.php:908
 msgid "Nickname and Display name publicly as"
 msgstr "Nickname e Nome pubblico da visualizzare"
 
-#: wp-clean-client-dashboard.php:901
+#: wp-clean-client-dashboard.php:908
 msgid "The nickname is required: the current value is kept."
 msgstr "Il nickname è obbligatorio: resta il valore attuale."
 
-#: wp-clean-client-dashboard.php:902
+#: wp-clean-client-dashboard.php:909
 msgid "Website"
 msgstr "Sito web"
 
-#: wp-clean-client-dashboard.php:903
+#: wp-clean-client-dashboard.php:910
 msgid "Contact methods added by plugins"
 msgstr "Contatti aggiunti dai plugin"
 
-#: wp-clean-client-dashboard.php:903
+#: wp-clean-client-dashboard.php:910
 msgid "For example the social profiles added by Yoast SEO."
 msgstr "Per esempio i profili social aggiunti da Yoast SEO."
 
-#: wp-clean-client-dashboard.php:904
+#: wp-clean-client-dashboard.php:911
 msgid "About the user"
 msgstr "Informazioni utente"
 
-#: wp-clean-client-dashboard.php:904
+#: wp-clean-client-dashboard.php:911
 msgid "Biographical Info and Profile Picture."
 msgstr "Informazioni personali e Immagine profilo."
 
-#: wp-clean-client-dashboard.php:905
+#: wp-clean-client-dashboard.php:912
 msgid "Application Passwords"
 msgstr "Password delle applicazioni"
 
-#: wp-clean-client-dashboard.php:905
+#: wp-clean-client-dashboard.php:912
 msgid "Hides the section only: to turn the feature off, use a security plugin."
 msgstr "Nasconde solo la sezione: per spegnere la funzione serve un plugin di sicurezza."
 
-#: wp-clean-client-dashboard.php:906
+#: wp-clean-client-dashboard.php:913
 msgid "Yoast SEO settings"
 msgstr "Impostazioni Yoast SEO"
 
-#: wp-clean-client-dashboard.php:913
+#: wp-clean-client-dashboard.php:921
 msgid "Sections of the user profile screen hidden from restricted users, on their own profile and when they edit other users. Excluded users see the full screen. Nothing is hidden until you tick it: ask the site's users what they use first."
 msgstr "Sezioni della scheda utente nascoste agli utenti con restrizioni, nel loro profilo e quando modificano altri utenti. Gli utenti esclusi vedono la scheda intera. Non si nasconde niente finché non lo spunti: prima chiedi agli utenti del sito cosa usano."
+
+#: wp-clean-client-dashboard.php:900
+msgid "Visual Editor"
+msgstr "Editor visuale"
+
+#: wp-clean-client-dashboard.php:901
+msgid "Syntax Highlighting"
+msgstr "Evidenziazione della sintassi"
+
+#: wp-clean-client-dashboard.php:904
+msgid "Infinite Scrolling"
+msgstr "Scorrimento infinito"
+
+#: wp-clean-client-dashboard.php:904
+msgid "Media Library grid view."
+msgstr "Vista griglia della libreria dei media."
+
+#: wp-clean-client-dashboard.php:907
+msgid "Elementor Notes"
+msgstr "Note di Elementor"
+
+#: wp-clean-client-dashboard.php:907
+msgid "Elementor Pro."
+msgstr "Elementor Pro."
+
+#: wp-clean-client-dashboard.php:914
+msgid "Additional Capabilities"
+msgstr "Capacità aggiuntive"
+
+#: wp-clean-client-dashboard.php:914
+msgid "Shown when a user has capabilities beyond the role, e.g. from WPML."
+msgstr "Compare quando un utente ha capacità oltre a quelle del ruolo, per esempio di WPML."

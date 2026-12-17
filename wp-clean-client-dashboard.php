@@ -65,17 +65,21 @@ final class WP_Clean_Client_Dashboard {
      */
     private const PROFILE_SECTIONS = [
         'admin_color'      => 'tr.user-admin-color-wrap',
-        'rich_editing'     => 'tr.user-rich-editing-wrap, tr.user-syntax-highlighting-wrap',
+        'rich_editing'     => 'tr.user-rich-editing-wrap',
+        'syntax_highlighting' => 'tr.user-syntax-highlighting-wrap',
         'comment_shortcuts' => 'tr.user-comment-shortcuts-wrap',
         'admin_bar_front'  => 'tr.user-admin-bar-front-wrap',
+        'infinite_scrolling' => 'tr.user-infinite-scrolling-wrap',
         'wpml'             => 'tr.user-language-wrap:not(:has(#locale))',
         'elementor_ai'     => 'tr:has(#elementor_enable_ai), tr:has(+ tr #elementor_enable_ai)',
+        'elementor_notes'  => 'h2:has(+ table #elementor_pro_enable_notes_notifications), table:has(#elementor_pro_enable_notes_notifications)',
         'nickname_display' => 'tr.user-nickname-wrap, tr.user-display-name-wrap',
         'website'          => 'tr.user-url-wrap',
         'contact_methods'  => '',
         'about'            => 'h2:has(+ table .user-description-wrap), table:has(.user-description-wrap)',
         'app_passwords'    => '#application-passwords-section',
         'yoast'            => '.yoast.yoast-settings',
+        'capabilities'     => 'h2:has(+ table .user-capabilities-wrap), table:has(.user-capabilities-wrap)',
     ];
 
     /**
@@ -893,17 +897,21 @@ final class WP_Clean_Client_Dashboard {
     private function profile_section_labels(): array {
         return [
             'admin_color'       => [ __( 'Admin Color Scheme', 'wp-clean-client-dashboard' ), '' ],
-            'rich_editing'      => [ __( 'Visual Editor and Syntax Highlighting', 'wp-clean-client-dashboard' ), __( 'Only shown to users who can edit posts.', 'wp-clean-client-dashboard' ) ],
+            'rich_editing'      => [ __( 'Visual Editor', 'wp-clean-client-dashboard' ), __( 'Only shown to users who can edit posts.', 'wp-clean-client-dashboard' ) ],
+            'syntax_highlighting' => [ __( 'Syntax Highlighting', 'wp-clean-client-dashboard' ), '' ],
             'comment_shortcuts' => [ __( 'Keyboard Shortcuts', 'wp-clean-client-dashboard' ), '' ],
             'admin_bar_front'   => [ __( 'Toolbar', 'wp-clean-client-dashboard' ), '' ],
+            'infinite_scrolling' => [ __( 'Infinite Scrolling', 'wp-clean-client-dashboard' ), __( 'Media Library grid view.', 'wp-clean-client-dashboard' ) ],
             'wpml'              => [ __( 'WPML language settings', 'wp-clean-client-dashboard' ), __( 'Hidden languages and login page. The Language field stays.', 'wp-clean-client-dashboard' ) ],
             'elementor_ai'      => [ __( 'Elementor AI', 'wp-clean-client-dashboard' ), '' ],
+            'elementor_notes'   => [ __( 'Elementor Notes', 'wp-clean-client-dashboard' ), __( 'Elementor Pro.', 'wp-clean-client-dashboard' ) ],
             'nickname_display'  => [ __( 'Nickname and Display name publicly as', 'wp-clean-client-dashboard' ), __( 'The nickname is required: the current value is kept.', 'wp-clean-client-dashboard' ) ],
             'website'           => [ __( 'Website', 'wp-clean-client-dashboard' ), '' ],
             'contact_methods'   => [ __( 'Contact methods added by plugins', 'wp-clean-client-dashboard' ), __( 'For example the social profiles added by Yoast SEO.', 'wp-clean-client-dashboard' ) ],
             'about'             => [ __( 'About the user', 'wp-clean-client-dashboard' ), __( 'Biographical Info and Profile Picture.', 'wp-clean-client-dashboard' ) ],
             'app_passwords'     => [ __( 'Application Passwords', 'wp-clean-client-dashboard' ), __( 'Hides the section only: to turn the feature off, use a security plugin.', 'wp-clean-client-dashboard' ) ],
             'yoast'             => [ __( 'Yoast SEO settings', 'wp-clean-client-dashboard' ), '' ],
+            'capabilities'      => [ __( 'Additional Capabilities', 'wp-clean-client-dashboard' ), __( 'Shown when a user has capabilities beyond the role, e.g. from WPML.', 'wp-clean-client-dashboard' ) ],
         ];
     }
 

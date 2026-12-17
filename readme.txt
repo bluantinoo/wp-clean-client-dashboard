@@ -22,7 +22,7 @@ Cleans up the WordPress admin for clients and non-technical users, while leaving
 * **Help tab suppressed.**
 * **Custom footer text** (links and basic HTML allowed).
 * **Elementor pages kept in Elementor**: on a page with an Elementor layout, the "Edit with WordPress" button is hidden and the switch to the WordPress editor is refused on the server. On by default, with a setting to switch it off.
-* **User profile screen trimmed**: tick which sections of the profile screen restricted users do not see (color scheme, toolbar, WPML language settings, Elementor AI, nickname, website and plugin contact methods, biographical info, application passwords, Yoast SEO). Nothing is hidden until you tick it.
+* **User profile screen trimmed**: tick which sections of the profile screen restricted users do not see (color scheme, syntax highlighting, toolbar, media infinite scrolling, WPML language settings, Elementor AI and Notes, nickname, website and plugin contact methods, biographical info, application passwords, Yoast SEO, additional capabilities). Nothing is hidden until you tick it.
 * **Export / Import** of all settings as JSON.
 
 No page builders, no upsells, no analytics. No dependencies beyond WordPress itself, apart from the bundled library that checks the GitHub releases for updates; the update check and the download of an update are the only outgoing requests the plugin makes.
