@@ -3,7 +3,7 @@
  * Plugin Name:  WP Clean Client Dashboard
  * Plugin URI:   https://github.com/bluantinoo/wp-clean-client-dashboard
  * Description:  Hides notices, blocks updates, hides menu items and cleans the admin UI for all users except designated ones.
- * Version:      1.5.0
+ * Version:      1.6.0
  * Author:       Diego Vagnoli
  * Author URI:   https://diegovagnoli.it
  * License:      GPL-2.0-or-later
@@ -39,6 +39,7 @@ final class WP_Clean_Client_Dashboard {
     private const OPT_ADMIN_BAR = 'wpccd_hidden_admin_bar_nodes';
     private const OPT_FOOTER    = 'wpccd_footer_text';
     private const OPT_ELEMENTOR = 'wpccd_protect_elementor';
+    private const OPT_PROFILE   = 'wpccd_profile_hidden_sections';
 
     /** Elementor post meta: present ("builder") while a post is edited with Elementor. */
     private const ELEMENTOR_MODE_META = '_elementor_edit_mode';
@@ -55,6 +56,27 @@ final class WP_Clean_Client_Dashboard {
 
     /** Default hidden CSS selectors (used before the first save). */
     private const DEFAULT_SELECTORS = '';
+
+    /**
+     * Sections of the user profile screen (profile.php, user-edit.php) that can be
+     * hidden from restricted users. Key => CSS selectors. Nothing is hidden until
+     * chosen in the settings. Fields stay in the form (hidden, not removed), so
+     * their saved values are kept.
+     */
+    private const PROFILE_SECTIONS = [
+        'admin_color'      => 'tr.user-admin-color-wrap',
+        'rich_editing'     => 'tr.user-rich-editing-wrap, tr.user-syntax-highlighting-wrap',
+        'comment_shortcuts' => 'tr.user-comment-shortcuts-wrap',
+        'admin_bar_front'  => 'tr.user-admin-bar-front-wrap',
+        'wpml'             => 'tr.user-language-wrap:not(:has(#locale))',
+        'elementor_ai'     => 'tr:has(#elementor_enable_ai), tr:has(+ tr #elementor_enable_ai)',
+        'nickname_display' => 'tr.user-nickname-wrap, tr.user-display-name-wrap',
+        'website'          => 'tr.user-url-wrap',
+        'contact_methods'  => '',
+        'about'            => 'h2:has(+ table .user-description-wrap), table:has(.user-description-wrap)',
+        'app_passwords'    => '#application-passwords-section',
+        'yoast'            => '.yoast.yoast-settings',
+    ];
 
     /**
      * Menu items hidden by default.
@@ -133,7 +155,7 @@ final class WP_Clean_Client_Dashboard {
         add_action( 'admin_init',        [ $instance, 'register_settings' ] );
         add_filter( 'option_page_capability_wpccd_group', [ $instance, 'settings_capability' ] );
         // Covers every other write path too (e.g. options.php with option_page=options).
-        foreach ( [ self::OPT_USERS, self::OPT_SELECTORS, self::OPT_MENUS, self::OPT_WIDGETS, self::OPT_ADMIN_BAR, self::OPT_FOOTER, self::OPT_ELEMENTOR ] as $option ) {
+        foreach ( [ self::OPT_USERS, self::OPT_SELECTORS, self::OPT_MENUS, self::OPT_WIDGETS, self::OPT_ADMIN_BAR, self::OPT_FOOTER, self::OPT_ELEMENTOR, self::OPT_PROFILE ] as $option ) {
             add_filter( 'pre_update_option_' . $option, [ $instance, 'keep_option_for_restricted_users' ], 10, 2 );
         }
         add_action( 'admin_notices',     [ $instance, 'maybe_show_unconfigured_notice' ] );
@@ -162,6 +184,9 @@ final class WP_Clean_Client_Dashboard {
         add_filter( 'update_post_metadata',        [ $instance, 'keep_elementor_mode_value' ], 10, 4 );
         add_filter( 'admin_body_class',            [ $instance, 'elementor_locked_body_class' ] );
         add_action( 'admin_head',                  [ $instance, 'hide_elementor_switch_button' ] );
+
+        add_action( 'load-profile.php',            [ $instance, 'clean_profile_screen' ] );
+        add_action( 'load-user-edit.php',          [ $instance, 'clean_profile_screen' ] );
     }
 
     // =========================================================================
@@ -400,6 +425,11 @@ final class WP_Clean_Client_Dashboard {
             'default'           => '1',
         ] );
 
+        register_setting( 'wpccd_group', self::OPT_PROFILE, [
+            'sanitize_callback' => [ $this, 'sanitize_profile_sections' ],
+            'default'           => [],
+        ] );
+
         add_settings_section( 'wpccd_s_users',    __( 'Users excluded from restrictions', 'wp-clean-client-dashboard' ), '__return_false', 'wpccd-settings' );
         add_settings_section( 'wpccd_s_widgets',  __( 'Dashboard widgets to hide', 'wp-clean-client-dashboard' ), [ $this, 'render_section_widgets_intro' ], 'wpccd-settings' );
         add_settings_section( 'wpccd_s_menus',    __( 'Menu items to hide', 'wp-clean-client-dashboard' ), [ $this, 'render_section_menus_intro' ], 'wpccd-settings' );
@@ -407,6 +437,7 @@ final class WP_Clean_Client_Dashboard {
         add_settings_section( 'wpccd_s_css',      __( 'CSS selectors to hide', 'wp-clean-client-dashboard' ), '__return_false', 'wpccd-settings' );
         add_settings_section( 'wpccd_s_footer',   __( 'Custom footer text', 'wp-clean-client-dashboard' ), '__return_false', 'wpccd-settings' );
         add_settings_section( 'wpccd_s_elementor', __( 'Elementor', 'wp-clean-client-dashboard' ), '__return_false', 'wpccd-settings' );
+        add_settings_section( 'wpccd_s_profile',  __( 'User profile screen', 'wp-clean-client-dashboard' ), '__return_false', 'wpccd-settings' );
 
         add_settings_field( 'wpccd_f_users',    '', [ $this, 'render_field_users' ],    'wpccd-settings', 'wpccd_s_users' );
         add_settings_field( 'wpccd_f_widgets',  '', [ $this, 'render_field_widgets' ],  'wpccd-settings', 'wpccd_s_widgets' );
@@ -415,6 +446,7 @@ final class WP_Clean_Client_Dashboard {
         add_settings_field( 'wpccd_f_css',      '', [ $this, 'render_field_selectors' ], 'wpccd-settings', 'wpccd_s_css' );
         add_settings_field( 'wpccd_f_footer',   '', [ $this, 'render_field_footer' ],   'wpccd-settings', 'wpccd_s_footer' );
         add_settings_field( 'wpccd_f_elementor', '', [ $this, 'render_field_elementor' ], 'wpccd-settings', 'wpccd_s_elementor' );
+        add_settings_field( 'wpccd_f_profile',  '', [ $this, 'render_field_profile' ],  'wpccd-settings', 'wpccd_s_profile' );
     }
 
     /**
@@ -504,6 +536,7 @@ final class WP_Clean_Client_Dashboard {
             self::OPT_ADMIN_BAR => [ $this, 'sanitize_menu_list' ],
             self::OPT_FOOTER    => [ $this, 'sanitize_footer_html' ],
             self::OPT_ELEMENTOR => [ $this, 'sanitize_checkbox' ],
+            self::OPT_PROFILE   => [ $this, 'sanitize_profile_sections' ],
         ];
 
         foreach ( $map as $key => $sanitizer ) {
@@ -830,6 +863,109 @@ final class WP_Clean_Client_Dashboard {
             . '</p>';
     }
 
+    /**
+     * Profile sections chosen to be hidden (valid keys only).
+     *
+     * @return string[]
+     */
+    private function get_hidden_profile_sections(): array {
+        return $this->sanitize_profile_sections( get_option( self::OPT_PROFILE, [] ) );
+    }
+
+    /**
+     * Keeps only known profile section keys.
+     *
+     * @return string[]
+     */
+    public function sanitize_profile_sections( mixed $value ): array {
+        if ( ! is_array( $value ) ) {
+            return [];
+        }
+        $keys = array_map( 'sanitize_key', array_map( 'strval', $value ) );
+        return array_values( array_intersect( array_keys( self::PROFILE_SECTIONS ), $keys ) );
+    }
+
+    /**
+     * Labels and notes for the profile sections, as shown in the settings.
+     *
+     * @return array<string, array{0: string, 1: string}>
+     */
+    private function profile_section_labels(): array {
+        return [
+            'admin_color'       => [ __( 'Admin Color Scheme', 'wp-clean-client-dashboard' ), '' ],
+            'rich_editing'      => [ __( 'Visual Editor and Syntax Highlighting', 'wp-clean-client-dashboard' ), __( 'Only shown to users who can edit posts.', 'wp-clean-client-dashboard' ) ],
+            'comment_shortcuts' => [ __( 'Keyboard Shortcuts', 'wp-clean-client-dashboard' ), '' ],
+            'admin_bar_front'   => [ __( 'Toolbar', 'wp-clean-client-dashboard' ), '' ],
+            'wpml'              => [ __( 'WPML language settings', 'wp-clean-client-dashboard' ), __( 'Hidden languages and login page. The Language field stays.', 'wp-clean-client-dashboard' ) ],
+            'elementor_ai'      => [ __( 'Elementor AI', 'wp-clean-client-dashboard' ), '' ],
+            'nickname_display'  => [ __( 'Nickname and Display name publicly as', 'wp-clean-client-dashboard' ), __( 'The nickname is required: the current value is kept.', 'wp-clean-client-dashboard' ) ],
+            'website'           => [ __( 'Website', 'wp-clean-client-dashboard' ), '' ],
+            'contact_methods'   => [ __( 'Contact methods added by plugins', 'wp-clean-client-dashboard' ), __( 'For example the social profiles added by Yoast SEO.', 'wp-clean-client-dashboard' ) ],
+            'about'             => [ __( 'About the user', 'wp-clean-client-dashboard' ), __( 'Biographical Info and Profile Picture.', 'wp-clean-client-dashboard' ) ],
+            'app_passwords'     => [ __( 'Application Passwords', 'wp-clean-client-dashboard' ), __( 'Hides the section only: to turn the feature off, use a security plugin.', 'wp-clean-client-dashboard' ) ],
+            'yoast'             => [ __( 'Yoast SEO settings', 'wp-clean-client-dashboard' ), '' ],
+        ];
+    }
+
+    public function render_field_profile(): void {
+        $hidden = $this->get_hidden_profile_sections();
+        echo '<p class="description">'
+            . esc_html__( 'Sections of the user profile screen hidden from restricted users, on their own profile and when they edit other users. Excluded users see the full screen. Nothing is hidden until you tick it: ask the site\'s users what they use first.', 'wp-clean-client-dashboard' )
+            . '</p><fieldset>';
+        foreach ( $this->profile_section_labels() as $key => [ $label, $note ] ) {
+            printf(
+                '<label style="display:block;margin:.4em 0"><input type="checkbox" name="%1$s[]" value="%2$s"%3$s> %4$s%5$s</label>',
+                esc_attr( self::OPT_PROFILE ),
+                esc_attr( $key ),
+                checked( in_array( $key, $hidden, true ), true, false ),
+                esc_html( $label ),
+                '' !== $note ? ' <span class="description">(' . esc_html( $note ) . ')</span>' : ''
+            );
+        }
+        echo '</fieldset>';
+    }
+
+    /**
+     * Hides the chosen profile sections from restricted users. Runs on
+     * load-profile.php and load-user-edit.php.
+     */
+    public function clean_profile_screen(): void {
+        if ( $this->is_unconfigured() || $this->is_allowed_user() ) {
+            return;
+        }
+        $hidden = $this->get_hidden_profile_sections();
+        if ( ! $hidden ) {
+            return;
+        }
+
+        if ( in_array( 'admin_color', $hidden, true ) ) {
+            remove_action( 'admin_color_scheme_picker', 'admin_color_scheme_picker' );
+        }
+        if ( in_array( 'contact_methods', $hidden, true ) ) {
+            // Plugin contact methods are dropped from the screen; on save WordPress
+            // only writes the methods it lists, so stored values are left alone.
+            add_filter( 'user_contactmethods', '__return_empty_array', 9999 );
+        }
+
+        $selectors = [];
+        foreach ( $hidden as $key ) {
+            if ( '' !== self::PROFILE_SECTIONS[ $key ] ) {
+                $selectors[] = self::PROFILE_SECTIONS[ $key ];
+            }
+        }
+        if ( $selectors ) {
+            add_action( 'admin_head', static function () use ( $selectors ) {
+                // One rule per section: a selector the browser does not support
+                // (e.g. :has()) must not invalidate the others.
+                echo "<style id=\"wpccd-profile\">\n";
+                foreach ( $selectors as $selector ) {
+                    echo wp_strip_all_tags( $selector ) . " { display: none !important; }\n";
+                }
+                echo "</style>\n";
+            } );
+        }
+    }
+
     /** Renders the settings page. */
     public function render_settings_page(): void {
         if ( ! $this->can_manage_settings() ) {
@@ -901,6 +1037,7 @@ final class WP_Clean_Client_Dashboard {
                 self::OPT_ADMIN_BAR => $this->get_hidden_admin_bar_nodes(),
                 self::OPT_FOOTER    => $this->get_footer_text(),
                 self::OPT_ELEMENTOR => $this->is_elementor_protection_on() ? '1' : '0',
+                self::OPT_PROFILE   => $this->get_hidden_profile_sections(),
             ];
             $export_json = wp_json_encode( $export_data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
             ?>

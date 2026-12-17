@@ -18,6 +18,7 @@ For every logged-in user who is not on the excluded list:
 - **Admin bar**: nodes you tick are removed, on both frontend and backend. The WordPress logo becomes the site icon and links to the frontend (from the admin) or to the dashboard (from the frontend).
 - **Dashboard widgets**: widgets you tick are removed.
 - **Elementor pages**: on a page with an Elementor layout, the "Edit with WordPress" button is hidden and the switch to the WordPress editor is refused on the server, so the page cannot lose its layout by mistake. A page opened in Elementor and left empty can still be switched back. On by default.
+- **User profile screen**: sections you tick are hidden on the profile screen, both a user's own profile and the screen for editing other users: color scheme, keyboard shortcuts, toolbar, WPML language settings, Elementor AI, nickname and display name, website, contact methods added by plugins (such as Yoast SEO's social profiles), biographical info and picture, application passwords, Yoast SEO settings. The Language field, password, two-factor and plugin fields are never touched. Hidden fields stay in the form, so saving keeps their values. Nothing is hidden until you tick it.
 - **Help tab** and the WordPress version in the footer are hidden; the footer text is replaced with your own (links and basic HTML allowed).
 
 The lists of widgets and admin bar nodes are discovered automatically while an excluded user browses the site, so items added by other plugins show up without any configuration.
@@ -61,6 +62,7 @@ Everything is on **Settings > Clean Dashboard**:
 | CSS selectors to hide | Any element, one selector per line |
 | Custom footer text | Footer text shown to restricted users |
 | Elementor | Keep restricted users from switching Elementor pages back to the WordPress editor |
+| User profile screen | Sections of the profile screen hidden from restricted users |
 | Export / Import settings | JSON snapshot of all the above |
 
 ### Filters

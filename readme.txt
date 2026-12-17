@@ -4,7 +4,7 @@ Tags: admin, dashboard, cleanup, client, white label
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,7 @@ Cleans up the WordPress admin for clients and non-technical users, while leaving
 * **Help tab suppressed.**
 * **Custom footer text** (links and basic HTML allowed).
 * **Elementor pages kept in Elementor**: on a page with an Elementor layout, the "Edit with WordPress" button is hidden and the switch to the WordPress editor is refused on the server. On by default, with a setting to switch it off.
+* **User profile screen trimmed**: tick which sections of the profile screen restricted users do not see (color scheme, toolbar, WPML language settings, Elementor AI, nickname, website and plugin contact methods, biographical info, application passwords, Yoast SEO). Nothing is hidden until you tick it.
 * **Export / Import** of all settings as JSON.
 
 No page builders, no upsells, no analytics. No dependencies beyond WordPress itself, apart from the bundled library that checks the GitHub releases for updates; the update check and the download of an update are the only outgoing requests the plugin makes.
@@ -89,6 +90,9 @@ When a page built with Elementor is switched to the WordPress editor ("Edit with
 
 == Changelog ==
 
+= 1.6.0 =
+* Added: "User profile screen" settings: sections of the profile screen (own profile and user editing) hidden from restricted users, chosen one by one. Nothing is hidden until ticked, so updating changes nothing. The fields stay in the form, so their saved values are kept. Included in export and import.
+
 = 1.5.0 =
 * Added: restricted users can no longer switch a page with an Elementor layout back to the WordPress editor. The "Edit with WordPress" button is hidden on those pages and the removal or emptying of `_elementor_edit_mode` is refused on the server. Pages left empty in Elementor can still be switched back. On by default, with a setting to switch it off; included in export and import.
 
@@ -136,6 +140,9 @@ When a page built with Elementor is switched to the WordPress editor ("Edit with
 * Initial release. Notices hiding, update capability blocking, basic menu removal, user exclusion list.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+New optional "User profile screen" settings. Nothing changes until you tick a section.
 
 = 1.5.0 =
 Restricted users can no longer switch a page built with Elementor back to the WordPress editor. On by default: switch it off under Settings > Clean Dashboard > Elementor.
